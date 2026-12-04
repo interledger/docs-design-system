@@ -21,6 +21,10 @@ export default defineConfig({
 
 **Use Node.js 22.12.0 or later.** This design system depends on Mermaid 12, which requires Node 22.12.0+. On Node 20, or on Node 22 before 22.12, installing shows an engine warning, and the install fails if `engine-strict` is on. Sites on Astro 7.4.2 or later need Node 22.23.4+ anyway. If you pin an exact Node version in `.nvmrc`, CI or your hosting settings, make sure it's at least 22.12.0.
 
+**The `Mermaid` component keeps the Mermaid 11 look.** Mermaid 12 moved most diagram types, including the sequence diagrams all our sites use, to a new theme (`redux-color`) and look (`neo`). The component sets `theme: 'default'` and `look: 'classic'` in `mermaid.initialize()` to bring back the old look. Changing these settings changes every diagram on every site, and a single diagram can override them in its frontmatter. See Mermaid's [theming docs](https://mermaid.js.org/config/theming.html).
+
+The layout is left at Mermaid's default (ELK). Our sequence diagrams ignore it, but a flowchart, state, class or ER diagram loads about 1.6 MB of ELK code. To avoid that, set `layout: dagre` in that diagram's frontmatter, not globally, which would also change mindmaps.
+
 If you are using them in an Astro layout file, then the import would look like this for the build to not fail:
 
 ```
