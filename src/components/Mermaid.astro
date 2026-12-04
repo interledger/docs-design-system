@@ -36,5 +36,12 @@ const { graph, hasBorder = false } = Astro.props
   // renders. The `.esm.min.mjs` build has those dependencies inlined and
   // works in both dev and production.
   import mermaid from 'mermaid/dist/mermaid.esm.min.mjs'
-  mermaid.initialize({ startOnLoad: true })
+  // Keep the Mermaid 11 look: Mermaid 12 moved most diagrams to the
+  // `redux-color` theme and `neo` look. Layout is left at Mermaid's default
+  // (ELK); see the README before adding a flowchart-type diagram.
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'default',
+    look: 'classic'
+  })
 </script>
