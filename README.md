@@ -23,7 +23,7 @@ export default defineConfig({
 
 **The `Mermaid` component keeps the Mermaid 11 look.** Mermaid 12 moved most diagram types, including the sequence diagrams all our sites use, to a new theme (`redux-color`) and look (`neo`). The component sets `theme: 'default'` and `look: 'classic'` in `mermaid.initialize()` to bring back the old look. Changing these settings changes every diagram on every site, and a single diagram can override them in its frontmatter. See Mermaid's [theming docs](https://mermaid.js.org/config/theming.html).
 
-**The layout is left at Mermaid 12's default, ELK.** Sequence diagrams ignore the layout setting, so this has no effect today. Flowchart, state, class, ER, requirement, use case and agentflow diagrams do use it. A page with one of those loads the ELK code (about 1.6 MB) and lays the diagram out differently from Mermaid 11, which used dagre. If you add one, you can switch it to dagre in its frontmatter (`config: layout: dagre`), or for all diagrams of that type in `Mermaid.astro` (for example `flowchart: { layout: 'dagre' }`). Don't set a global `layout`: it also changes mindmaps (radial becomes a tree) and swimlane diagrams.
+The layout is left at Mermaid's default (ELK). Our sequence diagrams ignore it, but a flowchart, state, class or ER diagram loads about 1.6 MB of ELK code. To avoid that, set `layout: dagre` in that diagram's frontmatter, not globally, which would also change mindmaps.
 
 If you are using them in an Astro layout file, then the import would look like this for the build to not fail:
 
